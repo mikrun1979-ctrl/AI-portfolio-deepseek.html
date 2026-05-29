@@ -1,0 +1,483 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Юлия Микрюкова | AI-портфолио</title>
+    <!-- Подключение шрифтов Google Fonts для современного вида -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f8faff 0%, #f0f4fa 100%);
+            color: #1a2c3e;
+            line-height: 1.4;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Адаптивный контейнер */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ========== 1. ГРАДИЕНТНЫЙ ЗАГОЛОВОК С ПРОЗРАЧНОСТЬЮ (GLASS EFFECT + CLIP) ========= */
+        .hero {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .gradient-title {
+            font-size: clamp(2.4rem, 8vw, 4.2rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #2b5f5c, #8b6b9d, #5d9b8b);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            animation: shimmer 6s ease infinite;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subhead {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #4a627a;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.2px;
+        }
+
+        .owner {
+            font-size: 1.1rem;
+            font-weight: 400;
+            background: rgba(93, 155, 139, 0.12);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            color: #2c6a5f;
+            margin-top: 0.5rem;
+        }
+
+        /* ключевой навык заголовок */
+        .section-badge {
+            display: inline-block;
+            background: #e1eef0;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #3b7168;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1f3e46;
+            border-left: 5px solid #a08bcb;
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.8rem 0;
+            color: #2c5a62;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ========== 2. КАРТОЧКИ НАВЫКОВ С АНИМАЦИЕЙ ПРИ НАВЕДЕНИИ ========= */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0 2rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(3px);
+            border-radius: 28px;
+            padding: 1.5rem 1.3rem;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            border: 1px solid rgba(146, 186, 173, 0.3);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -16px rgba(89, 79, 118, 0.25);
+            background: white;
+            border-color: #c1b0da;
+        }
+
+        .skill-icon {
+            font-size: 2.1rem;
+            color: #739c93;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h4 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #2f6b62;
+        }
+
+        .skill-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .skill-list li {
+            font-size: 0.92rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            color: #2b4a4a;
+        }
+
+        .skill-list li i {
+            color: #9b87c2;
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        /* теги инструментов */
+        .tools-tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .tools-tag {
+            background: #e9eef3;
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #3d6c67;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .tools-tag:hover {
+            background: #d7e1e6;
+            transform: scale(1.02);
+            border-color: #b69fd1;
+            color: #2a4d55;
+        }
+
+        /* Кейсы (выделенные блоки) */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .case-block {
+            background: linear-gradient(135deg, #ffffff 0%, #fefcff 100%);
+            border-left: 6px solid #c3adda;
+            border-radius: 24px;
+            padding: 1.3rem 1.5rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s ease;
+        }
+
+        .case-block:hover {
+            box-shadow: 0 12px 24px rgba(115, 156, 147, 0.12);
+            background: white;
+            transform: translateX(4px);
+        }
+
+        .case-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            color: #2d5b62;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .case-title i {
+            color: #9b87c2;
+            font-size: 1.2rem;
+        }
+
+        .economy {
+            display: inline-block;
+            background: #ddebe6;
+            border-radius: 60px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #2d7c6c;
+            margin-top: 0.6rem;
+        }
+
+        /* разделители */
+        .two-col-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 700px) {
+            .two-col-layout {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #c1b2da, #aad0c6, #c1b2da);
+            opacity: 0.4;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #79968e;
+            border-top: 1px solid #cfdfda;
+            padding-top: 1.5rem;
+        }
+
+        /* вторая сетка для подразделов */
+        .mini-bullet-list {
+            list-style: none;
+            margin-top: 0.4rem;
+        }
+        .mini-bullet-list li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            font-size: 0.92rem;
+        }
+
+        .badge-accent {
+            background: rgba(160, 139, 203, 0.2);
+            border-radius: 20px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            color: #5d4e7c;
+        }
+
+        .pill-highlight {
+            background: #eef5f2;
+            border-radius: 20px;
+            padding: 0.2rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        /* дополнительные стили для карточек с промптами */
+        .prompt-card {
+            background: rgba(243, 241, 250, 0.5);
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero: градиентный заголовок и имя -->
+    <div class="hero">
+        <h1 class="gradient-title">ПОРТФОЛИО AI-навыков</h1>
+        <div class="subhead">Микрюкова Юлия Николаевна</div>
+        <div class="owner"><i class="fas fa-brain"></i> Ключевые AI-навыки и практические кейсы</div>
+    </div>
+
+    <!-- Основная сетка навыков 1я часть с двумя большими карточками-->
+    <div class="skills-grid">
+        <!-- карточка 1: эффективная работа с нейросетями -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-robot"></i></div>
+            <h4>Эффективная работа с нейросетями</h4>
+            <ul class="skill-list">
+                <li><i class="fas fa-microchip"></i> Различаю ИИ, нейросети, ChatGPT — объясняю простыми словами</li>
+                <li><i class="fas fa-hourglass-half"></i> Экономлю время на поиске информации</li>
+                <li><i class="fas fa-comment-dots"></i> Применяю ChatGPT, DeepSeek, GIGAChat, YandexGPT — выбираю лучший результат</li>
+                <li><i class="fas fa-chart-line"></i> Использую нейросети для экономии времени на рабочих задачах</li>
+                <li><i class="fas fa-heartbeat"></i> Личная эффективность: диеты, спортивные программы</li>
+            </ul>
+        </div>
+        <!-- карточка 2: промт-инжиниринг -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-magic"></i></div>
+            <h4>Промт-инжиниринг</h4>
+            <ul class="skill-list">
+                <li><i class="fas fa-user-tag"></i> Все техники: ролевые, диалоговые, мультимодальные, последовательные</li>
+                <li><i class="fas fa-puzzle-piece"></i> Адаптирую промт под задачу — знаю какая техника подходит</li>
+                <li><i class="fas fa-cogs"></i> Использую фреймворки для улучшения управленческих решений</li>
+            </ul>
+            <div class="tools-tag-cloud" style="margin-top: 12px;">
+                <span class="tools-tag">Role prompting</span>
+                <span class="tools-tag">Chain-of-Thought</span>
+                <span class="tools-tag">Few-shot</span>
+                <span class="tools-tag">Multimodal</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Применение нейросетей для рабочих задач + личная эффективность (две колонки) -->
+    <div class="two-col-layout">
+        <div>
+            <div class="section-badge"><i class="fas fa-briefcase"></i> Бизнес-процессы</div>
+            <h3><i class="fas fa-chart-pie"></i> Применение нейросетей для рабочих задач</h3>
+            <ul class="mini-bullet-list">
+                <li><i class="fas fa-database"></i> Автоматизация обработки данных, финансовых моделей, анализ отчетности</li>
+                <li><i class="fas fa-calculator"></i> Разработка и автоматизация расчетов</li>
+                <li><i class="fas fa-file-invoice-dollar"></i> Ускорение рутинных финансовых операций до 90%</li>
+            </ul>
+        </div>
+        <div>
+            <div class="section-badge"><i class="fas fa-heart"></i> Личная эффективность</div>
+            <h3><i class="fas fa-person-walking"></i> Нейросети для личной эффективности</h3>
+            <div class="tools-tag-cloud">
+                <span class="tools-tag"><i class="fas fa-apple-alt"></i> Составление диет</span>
+                <span class="tools-tag"><i class="fas fa-dumbbell"></i> План тренировок</span>
+                <span class="tools-tag"><i class="fas fa-calendar-week"></i> Расписание задач</span>
+            </div>
+            <p style="margin-top: 10px; background: #ebf4f1; padding: 0.6rem 1rem; border-radius: 20px; font-size: 0.9rem;">
+                <i class="fas fa-check-circle" style="color:#739c93"></i> Персональные AI-ассистенты для ЗОЖ, трекеров привычек и оптимизации режима дня.
+            </p>
+        </div>
+    </div>
+
+    <!-- Практические кейсы (выделенные блоки) -->
+    <h2><i class="fas fa-folder-open"></i> Практические кейсы</h2>
+    <div class="cases-grid">
+        <div class="case-block">
+            <div class="case-title"><i class="fas fa-exchange-alt"></i> Автоматизация разноски банковских выписок</div>
+            <p>Внедрение AI-пайплайна для обработки транзакций: распознавание, категоризация, загрузка в 1С. Сокращение ручного труда.</p>
+            <span class="economy"><i class="far fa-clock"></i> Экономия времени до 90%</span>
+        </div>
+        <div class="case-block">
+            <div class="case-title"><i class="fas fa-chart-line"></i> Анализ отчета о движении денежных средств (ОДДС)</div>
+            <p>Выявление причин кассовых разрывов, разработка пошагового плана их устранения с помощью LLM-аналитики.</p>
+            <span class="economy"><i class="fas fa-percent"></i> Экономия времени до 70%</span>
+        </div>
+        <div class="case-block">
+            <div class="case-title"><i class="fas fa-building"></i> Комплексный фин. анализ компании + оптимизация портфеля</div>
+            <p>Генерация рекомендаций, сценарный анализ и пересборка проектного портфеля на основе AI-моделей.</p>
+            <span class="economy"><i class="fas fa-charging-station"></i> Экономия времени до 70%</span>
+        </div>
+    </div>
+
+    <!-- Сетка инструментов в виде тегов (расширенно) -->
+    <div style="margin: 2rem 0 1rem;">
+        <div class="section-badge"><i class="fas fa-cubes"></i> Инструментарий</div>
+        <div class="tools-tag-cloud" style="gap: 14px; margin-top: 0.5rem;">
+            <span class="tools-tag">ChatGPT-4</span>
+            <span class="tools-tag">DeepSeek</span>
+            <span class="tools-tag">GIGAChat</span>
+            <span class="tools-tag">YandexGPT</span>
+            <span class="tools-tag">Midjourney</span>
+            <span class="tools-tag">Copilot</span>
+            <span class="tools-tag">Claude</span>
+            <span class="tools-tag">Perplexity AI</span>
+            <span class="tools-tag">LangChain</span>
+            <span class="tools-tag">AutoGen</span>
+        </div>
+    </div>
+
+    <!-- Дополнительный блок: демонстрация владения техниками (акцент на фреймворках) -->
+    <hr>
+    <div style="background: rgba(161, 196, 183, 0.1); border-radius: 32px; padding: 1.5rem; margin: 1rem 0;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+            <div>
+                <h3 style="margin:0 0 0.3rem 0"><i class="fas fa-project-diagram"></i> Управленческие решения + фреймворки</h3>
+                <p style="color: #3f6c66;">Улучшение качества стратегий через RARE, SMART, SCARF и AI-промт-методы.</p>
+            </div>
+            <div class="tools-tag" style="background:#ddd1ec;"><i class="fas fa-check"></i> Ролевой промптинг</div>
+            <div class="tools-tag" style="background:#ddd1ec;"><i class="fas fa-check"></i> Диалоговое дерево</div>
+        </div>
+        <div class="tools-tag-cloud" style="margin-top: 15px;">
+            <span class="tools-tag">COSTAR framework</span>
+            <span class="tools-tag">CRAFT</span>
+            <span class="tools-tag">ReAct</span>
+            <span class="tools-tag">Tree of Thoughts</span>
+        </div>
+    </div>
+
+    <!-- Итоговый блок с перечислением всех AI-навыков и кратко о ключевых отличиях -->
+    <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;">
+        <div class="skill-card" style="background: #ffffffd9;">
+            <h4><i class="fas fa-star-of-life"></i> Ключевые компетенции (сводка)</h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: flex-start;">
+                <span class="badge-accent"><i class="far fa-lightbulb"></i> Объясняю ИИ простыми словами</span>
+                <span class="badge-accent"><i class="fas fa-hourglass-start"></i> Экономия времени 70–90%</span>
+                <span class="badge-accent"><i class="fas fa-arrows-spin"></i> Гибридные модели (ChatGPT+DeepSeek)</span>
+                <span class="badge-accent"><i class="fas fa-chalkboard-user"></i> Разработка финансовых AI-моделей</span>
+                <span class="badge-accent"><i class="fas fa-dumbbell"></i> AI-тренер & диетолог</span>
+            </div>
+            <div class="tools-tag-cloud" style="margin-top: 18px;">
+                <span class="tools-tag">#AI-стратег</span>
+                <span class="tools-tag">#PromptEngineer</span>
+                <span class="tools-tag">#LLM-integration</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Доп. визуальный акцент: добавим еще факт про нейросетевой подход к составлению диет и тренировок (детали) -->
+    <hr>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; margin-top: 1rem;">
+        <div style="flex:1; min-width: 200px; background:#FBF9FE; border-radius: 24px; padding: 1rem;">
+            <i class="fas fa-utensils" style="font-size: 1.8rem; color: #8b9f8b;"></i>
+            <h4 style="margin: 0.5rem 0">Персональный AI-нутрициолог</h4>
+            <p style="font-size:0.9rem">Составление рационов с учетом аллергий, БЖУ, индивидуальных целей на основе больших языковых моделей.</p>
+        </div>
+        <div style="flex:1; min-width: 200px; background:#FBF9FE; border-radius: 24px; padding: 1rem;">
+            <i class="fas fa-heartbeat" style="font-size: 1.8rem; color: #9b8abf;"></i>
+            <h4 style="margin: 0.5rem 0">Генерация планов тренировок</h4>
+            <p style="font-size:0.9rem">Индивидуальные программы: кардио, силовые, восстановление – адаптация под уровень и график.</p>
+        </div>
+        <div style="flex:1; min-width: 200px; background:#FBF9FE; border-radius: 24px; padding: 1rem;">
+            <i class="fas fa-chart-simple" style="font-size: 1.8rem; color:#739c93;"></i>
+            <h4 style="margin: 0.5rem 0">Анализ кассовых разрывов</h4>
+            <p style="font-size:0.9rem">Кейс: отчетность → автоматическая диагностика проблемных зон и детальный план действий за 40 минут вместо 10 часов.</p>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-crown" style="opacity: 0.6"></i> Микрюкова Юлия Николаевна — портфолио AI-специалиста · 2025 · Все техники промпт-инжиниринга и внедрения нейросетей в бизнес и жизнь
+    </div>
+</div>
+</body>
+</html>
